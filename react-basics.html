@@ -8,6 +8,8 @@
 <body>
     <div class="js-container"></div>
 
+    <script src ="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
     <script>
         console.log("hello");
     </script>
@@ -18,17 +20,33 @@
     <script type="text/babel">
 
         var productCost=10+16;
+        var shippingCost =5;
         console.log("$",productCost);
 
-        const card = (
-            <div>
-               <p>Product cost : ${productCost}</p>
-            </div>
-        )
+        // const card = (
+        //     <div>
+        //        <p>Product cost : ${productCost}</p>
+        //     </div>
+        // )
+
+
+        // const card = (
+        //     <div>
+        //         <p>product cost : ${productCost}</p>
+        //         <p>shipping cost : ${shippingCost}</p>
+        //         <p>Total Cost : {productCost + shippingCost}</p>
+        //         <button>Place your Order</button>
+        //     </div>
+        // )
+
+        console.log(dayjs().format('MMMM D'));
+
+        const paragraph = <p>Today is {dayjs().format('MMMM D')}</p>;
+        const time = <p>{dayjs().format('HH:mm:ss')}</p>;
 
 
         const container = document.querySelector('.js-container');
-        ReactDOM.createRoot(container).render(card);
+        ReactDOM.createRoot(container).render(time);
     </script>
 </body>
 
