@@ -17,7 +17,7 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
-      
+
         //component
 
         function ChatInput() {
@@ -33,10 +33,10 @@
 
         function ChatMessage(props) {
             //    console.log(props)
-           // const msg = props.message;
+            // const msg = props.message;
             // const sender = props.sender;
-            
-            const {message,sender}=props;
+
+            const { message, sender } = props;
 
             // if (sender === 'robot') {
             //     return (
@@ -48,27 +48,60 @@
 
             return (
                 <div>
-                    {sender === 'robot' && (<img src="robot.png" width="50" />) }
+                    {sender === 'robot' && (<img src="robot.png" width="50" />)}
                     {message}
-                    { sender ==='user' && ( < img src="user.png" width="50" />)}
+                    {sender === 'user' && (< img src="user.png" width="50" />)}
                 </div>
             );
         }
 
-        function App(){
-            return (
-                <>
-                <ChatInput />
-                <ChatMessage message="hello chatbot" sender="user" />
-                <ChatMessage message="Hello! How can I help you?" sender="robot" />
-                <ChatMessage message="can you get me todays date?" sender="user" />
-                <ChatMessage message="Today is December 17" sender="robot" />
-
-                </>
-            );
+        function ChatMessages() {
+    const chatMessages = [
+        {
+            message: 'hello chatbot',
+            sender: 'user',
+            id: '1'
+        },
+        {
+            message: 'Hello! How can I help you?',
+            sender: 'robot',
+            id: '2'
+        },
+        {
+            message: 'can you get me todays date?',
+            sender: 'user',
+            id: '3'
+        },
+        {
+            message: 'Today is December 17',
+            sender: 'robot',
+            id: '4'
         }
+    ];
 
-     
+    const chatMessageComponents = chatMessages.map((chatMessage) => {
+        return (
+            <ChatMessage
+                message={chatMessage.message}
+                sender={chatMessage.sender}
+                key={chatMessage.id}
+            />
+        );
+    });
+
+    return chatMessageComponents;
+}
+
+function App() {
+    return (
+        <>
+            <ChatInput />
+            <ChatMessages />
+        </>
+    );
+}
+
+
         const container = document.querySelector('.js-container');
         ReactDOM.createRoot(container).render(<App />);
     </script>
